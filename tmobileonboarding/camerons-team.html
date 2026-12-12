@@ -79,8 +79,8 @@ footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
 
 <div class="main">
   <div class="progress" id="progress">
-    <div class="bar" id="bar"><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="stepnames" id="stepnames"><span>Background check</span><span>Agreement</span><span>Onboarding form</span><span>ID check &amp; CLEAR</span><span>Credentialed</span></div>
+    <div class="bar" id="bar"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="stepnames" id="stepnames"><span>Background check</span><span>Agreement</span><span>Onboarding form</span><span>WhatsApp</span><span>ID check &amp; CLEAR</span><span>Credentialed</span></div>
     <div class="where" id="where">Start with <b>Step 1</b> below.</div>
   </div>
 
@@ -134,15 +134,24 @@ footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
   </div>
 
   <div class="card step" id="s4">
-    <h2><span class="num">4</span>T-Mobile ID check &amp; CLEAR email<span class="tag">Waiting</span></h2>
+    <h2><span class="num">4</span>Join our WhatsApp group<span class="tag">To do</span></h2>
+    <div class="body">
+      <p>All team announcements go here, including <b>bonus info</b>. Join so you don't miss anything.</p>
+      <div class="row"><a class="btn" id="waJoin" href="https://chat.whatsapp.com/J1SQEmhER5V6zAJAuqU4Jd?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Join the WhatsApp group</a></div>
+      <div class="row hidden" id="waDoneRow"><button class="btn ghost" id="waDone">I joined, continue</button></div>
+    </div>
+  </div>
+
+  <div class="card step" id="s5">
+    <h2><span class="num">5</span>T-Mobile ID check &amp; CLEAR email<span class="tag">Waiting</span></h2>
     <div class="body">
       <p>T-Mobile corporate will send you an identity verification email from <b>Magenta IDVerification</b>. Check your inbox and your spam folder, and complete it as soon as it arrives.</p>
       <p>Once T-Mobile clears you, you'll get an email with your T-Mobile login. We'll forward it to you, and your login will show up here. Come back to this page and click <b>Check my progress</b> to see it.</p>
     </div>
   </div>
 
-  <div class="card step" id="s5">
-    <h2><span class="num">5</span>You're credentialed<span class="tag">Done</span></h2>
+  <div class="card step" id="s6">
+    <h2><span class="num">6</span>You're credentialed<span class="tag">Done</span></h2>
     <div class="body">
       <div id="credBox">
         <dl class="cred">
@@ -180,13 +189,14 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(local)); } catc
   $(id).addEventListener('change', () => { local[id] = $(id).value.trim(); save(); });
 });
 
-const NAMES = ['Background check','Sign your agreement','Onboarding form','Waiting for your CLEAR email','Credentialed'];
+const NAMES = ['Background check','Sign your agreement','Onboarding form','Join our WhatsApp group','Waiting for your CLEAR email','Credentialed'];
 function doneList() {
   const s = live || {};
   return [
     !!(s.backgroundCheck || local.s1),
     !!(s.agreement || local.s2),
     !!(s.onboarding || local.s3),
+    !!local.s4,
     !!s.clear,
     !!s.credentialed
   ];
@@ -194,9 +204,9 @@ function doneList() {
 function render() {
   const done = doneList();
   // steps unlock in order: a step counts only if every step before it is done
-  let now = 0; while (now < 5 && done[now]) now++;
+  let now = 0; while (now < 6 && done[now]) now++;
   const bars = $('bar').children, names = $('stepnames').children;
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     const isDone = i < now;
     bars[i].className = isDone ? 'done' : (i === now ? 'now' : '');
     names[i].className = i === now ? 'now' : '';
@@ -204,12 +214,12 @@ function render() {
     card.classList.toggle('done', isDone);
     card.classList.toggle('now', i === now);
     card.classList.toggle('future', i > now);
-    card.querySelector('.tag').textContent = isDone ? 'Done' : (i >= 3 ? 'Waiting' : 'Your next step');
+    card.querySelector('.tag').textContent = isDone ? 'Done' : (i >= 4 ? 'Waiting' : 'Your next step');
   }
   // step 5 only shows once credentialed
-  $('s5').classList.toggle('future', !(done[4] && creds));
-  if (now === 5) $('where').innerHTML = "<b>You're credentialed.</b> Your login is in Step 5.";
-  else if (now === 3) $('where').innerHTML = 'Step 4: <b>waiting for your CLEAR email</b>. Watch for Magenta IDVerification.';
+  $('s6').classList.toggle('future', !(done[5] && creds));
+  if (now === 6) $('where').innerHTML = "<b>You're credentialed.</b> Your login is in Step 6.";
+  else if (now === 4) $('where').innerHTML = 'Step 5: <b>waiting for your CLEAR email</b>. Watch for Magenta IDVerification.';
   else $('where').innerHTML = 'You are on <b>Step ' + (now + 1) + ': ' + NAMES[now] + '</b>';
   // load the embedded forms only when their step is open
   if (now === 1) openFrame('signFrame', 'signDoneRow');
@@ -234,6 +244,8 @@ window.addEventListener('message', e => {
 });
 $('signDone').onclick = () => finish(2);
 $('jotDone').onclick = () => finish(3);
+$('waJoin').addEventListener('click', () => { setTimeout(() => $('waDoneRow').classList.remove('hidden'), 1500); });
+$('waDone').onclick = () => finish(4);
 
 function needInfo(msgEl, needName) {
   const f = $('fname').value.trim(), l = $('lname').value.trim(), e = $('email').value.trim(), p = $('phone').value.replace(/\D/g, '');
