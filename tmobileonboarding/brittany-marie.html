@@ -50,7 +50,7 @@ h1{font-size:34px;line-height:1.15;margin:6px 0 8px}
 label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
 input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px 12px;font-size:15px;font-family:inherit}
 input:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:28px}.stepnames{display:none}}
 .sub{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:14px}
 .sub h3{margin:0 0 4px;font-size:16px}
@@ -89,6 +89,7 @@ footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
     <p>Use the same email and phone number you gave your manager. We use them to find you on our roster and to fill in the forms below.</p>
     <div class="grid">
       <div><label for="fname">First name</label><input id="fname" autocomplete="given-name"></div>
+      <div><label for="lname">Last name</label><input id="lname" autocomplete="family-name"></div>
       <div><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
       <div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"></div>
     </div>
@@ -107,7 +108,7 @@ footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
       </div>
       <div class="sub">
         <h3>Need one?</h3>
-        <p>If you need us to order a background check for you, click below. We'll use your first name, email and phone from "Your info" above. Watch your email for a link from Checkr.</p>
+        <p>If you need us to order a background check for you, click below. We'll use your name, email and phone from "Your info" above. Watch your email for a link from Checkr.</p>
         <div class="row"><button class="btn ghost" id="order">Order a background check for me</button><span class="msg" id="orderMsg"></span></div>
       </div>
     </div>
@@ -174,7 +175,7 @@ let local = {};            // steps the rep finished on this device
 try { local = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(local)); } catch (e) {} }
 
-['fname','email','phone'].forEach(id => {
+['fname','lname','email','phone'].forEach(id => {
   if (local[id]) $(id).value = local[id];
   $(id).addEventListener('change', () => { local[id] = $(id).value.trim(); save(); });
 });
@@ -235,14 +236,14 @@ $('signDone').onclick = () => finish(2);
 $('jotDone').onclick = () => finish(3);
 
 function needInfo(msgEl, needName) {
-  const f = $('fname').value.trim(), e = $('email').value.trim(), p = $('phone').value.replace(/\D/g, '');
-  if ((needName && !f) || !/^\S+@\S+\.\S+$/.test(e) || p.length < 10) {
+  const f = $('fname').value.trim(), l = $('lname').value.trim(), e = $('email').value.trim(), p = $('phone').value.replace(/\D/g, '');
+  if ((needName && (!f || !l)) || !/^\S+@\S+\.\S+$/.test(e) || p.length < 10) {
     msgEl.className = 'msg err';
-    msgEl.textContent = 'Please fill in your ' + (needName ? 'first name, ' : '') + 'email and phone in "Your info" first.';
+    msgEl.textContent = 'Please fill in your ' + (needName ? 'first and last name, ' : '') + 'email and phone in "Your info" first.';
     $('me').scrollIntoView({behavior: 'smooth'});
     return null;
   }
-  return {name: f, email: e, phone: $('phone').value.trim()};
+  return {name: (f + ' ' + l).trim(), email: e, phone: $('phone').value.trim()};
 }
 async function post(body) {
   const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body)});
