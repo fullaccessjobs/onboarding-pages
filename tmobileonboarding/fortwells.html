@@ -56,10 +56,14 @@ input:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
 .sub h3{margin:0 0 4px;font-size:16px}
 .msg{font-size:14px;margin-top:10px}
 .msg.ok{color:var(--green)}.msg.err{color:var(--bad)}
-.frame{width:100%;height:720px;border:1px solid var(--border);border-radius:10px;background:#fff;margin-top:12px}
+.frame{width:100%;height:760px;border:1px solid var(--border);border-radius:10px;background:#fff;margin-top:12px}
 .cred{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px;margin-top:12px}
 .cred dt{color:var(--muted)}.cred dd{margin:0;font-weight:700;word-break:break-all}
 .hidden{display:none}
+.step.future{display:none}
+.step.done .body{display:none}
+.step.done{padding:14px 22px}
+.step.done h2{font-size:17px}
 .small{font-size:13px;color:var(--muted)}
 footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
 </style>
@@ -70,13 +74,13 @@ footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
 <div class="hero"><div class="in">
   <div class="kicker">T-Mobile Home Internet · Onboarding</div>
   <h1>Team FortWells</h1>
-  <p>Welcome! Work through the steps below in order. The bar at the top shows where you are. Enter your email and phone below to see your live progress any time.</p>
+  <p>Welcome! Fill in your info, then complete each step right here on this page. The next step opens as soon as you finish the one before it. Come back any time and click Check my progress to pick up where you left off.</p>
 </div></div>
 
 <div class="main">
   <div class="progress" id="progress">
     <div class="bar" id="bar"><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="stepnames" id="stepnames"><span>Agreement</span><span>Background check</span><span>Onboarding form</span><span>ID check &amp; CLEAR</span><span>Credentialed</span></div>
+    <div class="stepnames" id="stepnames"><span>Background check</span><span>Agreement</span><span>Onboarding form</span><span>ID check &amp; CLEAR</span><span>Credentialed</span></div>
     <div class="where" id="where">Start with <b>Step 1</b> below.</div>
   </div>
 
@@ -91,61 +95,68 @@ footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:1
     <div class="row"><button class="btn" id="lookup">Check my progress</button><span class="msg" id="lookupMsg"></span></div>
   </div>
 
-  <div class="card" id="s1">
-    <h2><span class="num">1</span>Sign your contractor agreement<span class="tag">To do</span></h2>
-    <p>Sign the T-Mobile Independent Contractor Agreement through Adobe. It takes about 5 minutes. A signed copy is emailed to you automatically.</p>
-    <div class="row">
-      <a class="btn" href="https://fullaccessjobs.na4.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhBuIeCK56RM_8qpwnYmq6J3zFRd6ZhcAJjzouYafHWhWmwtBv__diz5lee4ULh_3ZY*" target="_blank" rel="noopener" data-mark="1">Open the agreement</a>
-      <button class="btn ghost" id="showSign">Sign on this page instead</button>
-    </div>
-    <iframe class="frame hidden" id="signFrame" title="Contractor agreement" data-src="https://fullaccessjobs.na4.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhBuIeCK56RM_8qpwnYmq6J3zFRd6ZhcAJjzouYafHWhWmwtBv__diz5lee4ULh_3ZY*&amp;hosted=false"></iframe>
-  </div>
-
-  <div class="card" id="s2">
-    <h2><span class="num">2</span>Background check<span class="tag">To do</span></h2>
-    <div class="sub">
-      <h3>Already have one?</h3>
-      <p>If you have completed a background check for any company within the last 6 months, upload it here. This will speed up your process, and you won't have to wait for us to complete a background check for you. That can take anywhere from 24 to 72 hours.</p>
-      <label for="bgcFile">Background check (PDF or photo, up to 10 MB)</label>
-      <input id="bgcFile" type="file" accept=".pdf,image/*">
-      <div class="row"><button class="btn" id="upload">Upload my background check</button><span class="msg" id="uploadMsg"></span></div>
-    </div>
-    <div class="sub">
-      <h3>Need one?</h3>
-      <p>If you need us to order a background check for you, click below. We'll use your first name, email and phone from the top of this page. Watch your email for a link from Checkr.</p>
-      <div class="row"><button class="btn ghost" id="order">Order a background check for me</button><span class="msg" id="orderMsg"></span></div>
-    </div>
-  </div>
-
-  <div class="card" id="s3">
-    <h2><span class="num">3</span>Complete your onboarding form<span class="tag">To do</span></h2>
-    <p>Fill out the T-Mobile onboarding form for your team. Use the same name, email and phone as above.</p>
-    
-    <div class="row"><a class="btn" id="jotLink" href="https://form.jotform.com/263404549663160" target="_blank" rel="noopener" data-mark="3">Open the onboarding form</a></div>
-  </div>
-
-  <div class="card" id="s4">
-    <h2><span class="num">4</span>T-Mobile ID check &amp; CLEAR email<span class="tag">Waiting</span></h2>
-    <p>After your onboarding form goes in, T-Mobile corporate sends you an identity verification email from <b>Magenta IDVerification</b>. Check your inbox and your spam folder, and complete it as soon as it arrives.</p>
-    <p>Once T-Mobile clears you, you'll get an email with your T-Mobile login. We'll forward it to you, and your login will show up in Step 5.</p>
-  </div>
-
-  <div class="card" id="s5">
-    <h2><span class="num">5</span>You're credentialed<span class="tag">Waiting</span></h2>
-    <p id="credWait">When you're cleared, enter your email and phone at the top of this page and click <b>Check my progress</b> to see the T-Mobile login details we emailed you.</p>
-    <div id="credBox" class="hidden">
-      <dl class="cred">
-        <dt>T-Mobile email</dt><dd id="cEmail"></dd>
-        <dt>Dealer code</dt><dd id="cDealer"></dd>
-        <dt>NTID</dt><dd id="cNtid"></dd>
-      </dl>
+  <div class="card step" id="s1">
+    <h2><span class="num">1</span>Background check<span class="tag">To do</span></h2>
+    <div class="body">
       <div class="sub">
-        <h3>Field Guide</h3>
-        <p>Everything you need for your first day in the field.</p>
-        <p>Password: <b id="fgPass"></b></p>
-        <a class="btn" id="fgLink" href="#" target="_blank" rel="noopener">Open the Field Guide</a>
+        <h3>Already have one?</h3>
+        <p>If you have completed a background check for any company within the last 6 months, upload it here. This will speed up your process, and you won't have to wait for us to complete a background check for you. That can take anywhere from 24 to 72 hours.</p>
+        <label for="bgcFile">Background check (PDF or photo, up to 10 MB)</label>
+        <input id="bgcFile" type="file" accept=".pdf,image/*">
+        <div class="row"><button class="btn" id="upload">Upload my background check</button><span class="msg" id="uploadMsg"></span></div>
       </div>
-      <p class="small">Can't find the email with your login? Check spam for the email from Full Access Jobs, or contact your manager.</p>
+      <div class="sub">
+        <h3>Need one?</h3>
+        <p>If you need us to order a background check for you, click below. We'll use your first name, email and phone from "Your info" above. Watch your email for a link from Checkr.</p>
+        <div class="row"><button class="btn ghost" id="order">Order a background check for me</button><span class="msg" id="orderMsg"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card step" id="s2">
+    <h2><span class="num">2</span>Sign your contractor agreement<span class="tag">To do</span></h2>
+    <div class="body">
+      <p>Sign the T-Mobile Independent Contractor Agreement right here. It takes about 5 minutes. A signed copy is emailed to you automatically.</p>
+      <iframe class="frame" id="signFrame" title="Contractor agreement" data-src="https://fullaccessjobs.na4.documents.adobe.com/public/esignWidget?wid=CBFCIBAA3AAABLblqZhBuIeCK56RM_8qpwnYmq6J3zFRd6ZhcAJjzouYafHWhWmwtBv__diz5lee4ULh_3ZY*&amp;hosted=false"></iframe>
+      <div class="row hidden" id="signDoneRow"><button class="btn ghost" id="signDone">I've signed it, continue</button><span class="small">Only click this after you see Adobe's confirmation that your signature was submitted.</span></div>
+    </div>
+  </div>
+
+  <div class="card step" id="s3">
+    <h2><span class="num">3</span>Complete your onboarding form<span class="tag">To do</span></h2>
+    <div class="body">
+      <p>Fill out the T-Mobile onboarding form below. Use the same name, email and phone as above.</p>
+      
+      <iframe class="frame" id="jotFrame" title="Onboarding form" data-src="https://form.jotform.com/263404549663160"></iframe>
+      <div class="row hidden" id="jotDoneRow"><button class="btn ghost" id="jotDone">I've submitted the form, continue</button><span class="small">Only click this after you see the form's thank-you message.</span></div>
+    </div>
+  </div>
+
+  <div class="card step" id="s4">
+    <h2><span class="num">4</span>T-Mobile ID check &amp; CLEAR email<span class="tag">Waiting</span></h2>
+    <div class="body">
+      <p>T-Mobile corporate will send you an identity verification email from <b>Magenta IDVerification</b>. Check your inbox and your spam folder, and complete it as soon as it arrives.</p>
+      <p>Once T-Mobile clears you, you'll get an email with your T-Mobile login. We'll forward it to you, and your login will show up here. Come back to this page and click <b>Check my progress</b> to see it.</p>
+    </div>
+  </div>
+
+  <div class="card step" id="s5">
+    <h2><span class="num">5</span>You're credentialed<span class="tag">Done</span></h2>
+    <div class="body">
+      <div id="credBox">
+        <dl class="cred">
+          <dt>T-Mobile email</dt><dd id="cEmail"></dd>
+          <dt>Dealer code</dt><dd id="cDealer"></dd>
+          <dt>NTID</dt><dd id="cNtid"></dd>
+        </dl>
+        <div class="sub">
+          <h3>Field Guide</h3>
+          <p>Everything you need for your first day in the field.</p>
+          <p>Password: <b id="fgPass"></b></p>
+          <a class="btn" id="fgLink" href="#" target="_blank" rel="noopener">Open the Field Guide</a>
+        </div>
+        <p class="small">Can't find the email with your login? Check spam for the email from Full Access Jobs, or contact your manager.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -158,54 +169,81 @@ const TEAM = 'Team FortWells';
 const KEY = 'faj-onb-fortwells';
 const $ = id => document.getElementById(id);
 let live = null;           // steps from the roster
-let local = {};            // steps the rep did on this device
+let creds = null;
+let local = {};            // steps the rep finished on this device
 try { local = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(local)); } catch (e) {} }
 
-// remember contact info on this device
 ['fname','email','phone'].forEach(id => {
   if (local[id]) $(id).value = local[id];
   $(id).addEventListener('change', () => { local[id] = $(id).value.trim(); save(); });
 });
 
-const NAMES = ['Sign your agreement','Background check','Onboarding form','Waiting for your CLEAR email','Credentialed'];
-function render() {
+const NAMES = ['Background check','Sign your agreement','Onboarding form','Waiting for your CLEAR email','Credentialed'];
+function doneList() {
   const s = live || {};
-  const done = [
-    !!(s.agreement || local.s1),
-    !!(s.backgroundCheck || local.s2),
+  return [
+    !!(s.backgroundCheck || local.s1),
+    !!(s.agreement || local.s2),
     !!(s.onboarding || local.s3),
     !!s.clear,
     !!s.credentialed
   ];
-  let now = done.indexOf(false);
-  // after the form, the rep is waiting on T-Mobile
+}
+function render() {
+  const done = doneList();
+  // steps unlock in order: a step counts only if every step before it is done
+  let now = 0; while (now < 5 && done[now]) now++;
   const bars = $('bar').children, names = $('stepnames').children;
   for (let i = 0; i < 5; i++) {
-    bars[i].className = done[i] ? 'done' : (i === now ? 'now' : '');
+    const isDone = i < now;
+    bars[i].className = isDone ? 'done' : (i === now ? 'now' : '');
     names[i].className = i === now ? 'now' : '';
     const card = $('s' + (i + 1));
-    card.classList.toggle('done', done[i]);
+    card.classList.toggle('done', isDone);
     card.classList.toggle('now', i === now);
-    const tag = card.querySelector('.tag');
-    tag.textContent = done[i] ? 'Done' : (i === now ? (i >= 3 ? 'Waiting' : 'Your next step') : (i >= 3 ? 'Waiting' : 'To do'));
+    card.classList.toggle('future', i > now);
+    card.querySelector('.tag').textContent = isDone ? 'Done' : (i >= 3 ? 'Waiting' : 'Your next step');
   }
-  if (now === -1) $('where').innerHTML = "<b>You're credentialed.</b> Your login is in Step 5.";
+  // step 5 only shows once credentialed
+  $('s5').classList.toggle('future', !(done[4] && creds));
+  if (now === 5) $('where').innerHTML = "<b>You're credentialed.</b> Your login is in Step 5.";
   else if (now === 3) $('where').innerHTML = 'Step 4: <b>waiting for your CLEAR email</b>. Watch for Magenta IDVerification.';
-  else $('where').innerHTML = 'You are on <b>Step ' + (now + 1) + ': ' + NAMES[now] + '</b>' + (live ? '' : ' · Enter your info below to load your progress.');
+  else $('where').innerHTML = 'You are on <b>Step ' + (now + 1) + ': ' + NAMES[now] + '</b>';
+  // load the embedded forms only when their step is open
+  if (now === 1) openFrame('signFrame', 'signDoneRow');
+  if (now === 2) openFrame('jotFrame', 'jotDoneRow');
 }
+function openFrame(id, rowId) {
+  const f = $(id);
+  if (!f.getAttribute('src')) {
+    f.src = f.dataset.src;
+    setTimeout(() => $(rowId).classList.remove('hidden'), 60000); // backup button if the form doesn't report back
+  }
+}
+function finish(step) { local['s' + step] = true; save(); render(); const n = $('s' + (step + 1)); if (n) n.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+
+// Adobe and Jotform tell the page when they're finished
+window.addEventListener('message', e => {
+  let d = e.data; const o = String(e.origin || '');
+  if (/jotform/.test(o) && typeof d === 'string' && d.indexOf('setHeight:') === 0) { const h = parseInt(d.split(':')[1], 10); if (h > 300) $('jotFrame').style.height = (h + 40) + 'px'; }
+  let txt = ''; try { txt = typeof d === 'string' ? d : JSON.stringify(d); } catch (x) {}
+  if (/adobe\.com|adobesign\.com|echosign\.com/.test(o) && /ESIGN/.test(txt) && !/FAIL|ERROR/i.test(txt)) { if (!local.s2) finish(2); }
+  if (/jotform/.test(o) && /submission-completed|form-submit|submitted|thankyou/i.test(txt)) { if (!local.s3) finish(3); }
+});
+$('signDone').onclick = () => finish(2);
+$('jotDone').onclick = () => finish(3);
 
 function needInfo(msgEl, needName) {
   const f = $('fname').value.trim(), e = $('email').value.trim(), p = $('phone').value.replace(/\D/g, '');
   if ((needName && !f) || !/^\S+@\S+\.\S+$/.test(e) || p.length < 10) {
     msgEl.className = 'msg err';
-    msgEl.textContent = 'Please fill in your ' + (needName ? 'first name, ' : '') + 'email and phone in "Your info" at the top first.';
+    msgEl.textContent = 'Please fill in your ' + (needName ? 'first name, ' : '') + 'email and phone in "Your info" first.';
     $('me').scrollIntoView({behavior: 'smooth'});
     return null;
   }
   return {name: f, email: e, phone: $('phone').value.trim()};
 }
-
 async function post(body) {
   const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body)});
   return r.json();
@@ -218,23 +256,20 @@ $('lookup').onclick = async () => {
   try {
     const r = await fetch(API + '?action=status&email=' + encodeURIComponent(info.email) + '&phone=' + encodeURIComponent(info.phone));
     const d = await r.json();
-    if (!d.found) { m.className = 'msg err'; m.textContent = "We couldn't find you yet. Make sure the email and phone match what you gave your manager. New sign-ups can take a day to appear."; return; }
+    if (!d.found) { m.className = 'msg'; m.textContent = "You're not on our roster yet, which is normal if you're just starting. Begin with Step 1 below."; render(); return; }
     live = d.steps;
     if (!$('fname').value && d.name) { $('fname').value = d.name; local.fname = d.name; save(); }
     m.className = 'msg ok'; m.textContent = 'Hi ' + d.name + '! Your progress is up to date.';
     if (d.credentials) {
-      $('cEmail').textContent = d.credentials.tmobileEmail || 'Check the email we forwarded you';
-      $('cDealer').textContent = d.credentials.dealerCode || '—';
-      $('cNtid').textContent = d.credentials.ntid || '—';
+      creds = d.credentials;
+      $('cEmail').textContent = creds.tmobileEmail || 'Check the email we forwarded you';
+      $('cDealer').textContent = creds.dealerCode || '—';
+      $('cNtid').textContent = creds.ntid || '—';
       if (d.fieldGuide) { $('fgPass').textContent = d.fieldGuide.password; $('fgLink').href = d.fieldGuide.url; }
-      $('credBox').classList.remove('hidden'); $('credWait').classList.add('hidden');
     }
     render();
   } catch (e) { m.className = 'msg err'; m.textContent = 'Something went wrong. Please try again in a minute.'; }
 };
-
-document.querySelectorAll('[data-mark]').forEach(a => a.addEventListener('click', () => { local['s' + a.dataset.mark] = true; save(); setTimeout(render, 300); }));
-$('showSign').onclick = () => { const f = $('signFrame'); if (!f.src) f.src = f.dataset.src; f.classList.toggle('hidden'); local.s1 = true; save(); render(); };
 
 $('upload').onclick = async () => {
   const m = $('uploadMsg'), info = needInfo(m, true);
@@ -247,8 +282,8 @@ $('upload').onclick = async () => {
     const data = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(file); });
     const d = await post({action: 'upload', team: TEAM, name: info.name, email: info.email, phone: info.phone, filename: file.name, mime: file.type || 'application/pdf', data});
     if (!d.ok) throw new Error();
-    m.className = 'msg ok'; m.textContent = "Got it! We'll review your background check.";
-    local.s2 = true; save(); render();
+    m.className = 'msg ok'; m.textContent = 'Got it!';
+    finish(1);
   } catch (e) { m.className = 'msg err'; m.textContent = 'Upload failed. Please try again.'; }
   $('upload').disabled = false;
 };
@@ -260,14 +295,18 @@ $('order').onclick = async () => {
   try {
     const d = await post({action: 'order', team: TEAM, name: info.name, email: info.email, phone: info.phone});
     if (!d.ok) throw new Error();
-    m.className = 'msg ok'; m.textContent = "Request sent! Watch your email for a link from Checkr.";
-    local.s2 = true; save(); render();
+    m.className = 'msg ok'; m.textContent = 'Request sent! Watch your email for a link from Checkr.';
+    finish(1);
   } catch (e) { m.className = 'msg err'; m.textContent = 'That did not go through. Please try again.'; $('order').disabled = false; }
 };
 
 const area = $('area');
-if (area) area.onchange = () => { $('jotLink').href = area.value; local.area = area.value; save(); };
-if (area && local.area) { area.value = local.area; $('jotLink').href = local.area; }
+function setArea(u) { const f = $('jotFrame'); f.dataset.src = u; if (f.getAttribute('src')) f.src = u; }
+if (area) {
+  if (local.area) area.value = local.area;
+  setArea(area.value);
+  area.onchange = () => { local.area = area.value; save(); setArea(area.value); };
+}
 render();
 </script>
 </body>
